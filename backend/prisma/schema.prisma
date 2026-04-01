@@ -1,0 +1,68 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+  
+  }
+
+generator client {
+  provider   = "prisma-client-js"
+ 
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String
+  password  String
+  role      String     @default("buyer")
+  favorites Favorite[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([email])
+}
+
+model Property {
+  id          String     @id @default(cuid())
+  title       String
+  description String     @db.Text
+  price       Float
+  location    String
+  bedrooms    Int        @default(0)
+  bathrooms   Int        @default(0)
+  squareFeet  Int        @default(0)
+  imageUrl    String?
+  agentId     String?                                              // ← add this
+  agent       Agent?     @relation(fields: [agentId], references: [id]) // ← add this
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  favorites   Favorite[]
+
+  @@index([location])
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  propertyId String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([userId, propertyId])
+  @@index([userId])
+}
+
+model Agent {
+  id         String     @id @default(cuid())
+  name       String
+  email      String     @unique
+  phone      String?
+  bio        String?    @db.Text
+  imageUrl   String?
+  properties Property[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([email])
+}

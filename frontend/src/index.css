@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+  
+
+
+.property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 12px rgba(102, 126, 234, 0.4);
+}
+
+.property-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #333;
+}
+
+.property-header h2 {
+  font-size: 1.3rem;
+  flex: 1;
+}
+
+.price {
+  background: #667eea;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.property-details {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+.property-details p {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.features {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+}
+
+.features span {
+  font-size: 0.9rem;
+}
+
+.agent-info {
+  padding: 1rem 1.5rem;
+  background: #333;
+  border-top: 1px solid #444;
+}
+
+.agent-info strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.agent-info p {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.loading,
+.error {
+  padding: 2rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  margin: 1rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .properties-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+}
